@@ -1,4 +1,4 @@
-﻿const cors = require("cors");
+const cors = require("cors");
 const express = require("express");
 const morgan = require("morgan");
 
@@ -11,12 +11,17 @@ const recommendationRoutes = require("./routes/recommendationRoutes");
 const universityRoutes = require("./routes/universityRoutes");
 const errorHandler = require("./middleware/errorHandler");
 const notFound = require("./middleware/notFound");
+const { apiLimiter, authLimiter } = require("./middleware/rateLimiter");
 
 const app = express();
 
 app.use(cors());
 app.use(express.json());
 app.use(morgan("dev"));
+
+// Rate limiting
+app.use("/api/", apiLimiter);
+app.use("/api/auth", authLimiter);
 
 app.use("/api/health", healthRoutes);
 app.use("/api/auth", authRoutes);

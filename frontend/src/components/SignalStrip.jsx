@@ -1,4 +1,4 @@
-﻿export default function SignalStrip({ items }) {
+export default function SignalStrip({ items }) {
   return (
     <div className="signal-strip">
       {items.map((item) => (

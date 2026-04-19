@@ -1,4 +1,4 @@
-﻿export default function SpotlightList({ items }) {
+export default function SpotlightList({ items }) {
   return (
     <div className="spotlight-list">
       {items.map((item) => (
